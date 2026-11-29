@@ -1,3 +1,4 @@
 xmltodict>=1.0.4
 ruff
 pyright
+pytest
