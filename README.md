@@ -20,6 +20,7 @@ source .venv/bin/activate  # Linux/Mac
 
 # Install dependencies
 pip install -r requirements.txt
+```
 
 Run the regression tests:
 

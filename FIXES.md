@@ -5,6 +5,38 @@
 > References to old names in this file are historical — see the current
 > code for the actual API.
 
+## Round 4 — Library Bugfixes (November 2026)
+
+### R4.1 — Route library diagnostics to `sys.stderr`
+
+Diagnostic `print()` statements in `security.py`
+(`get_most_recent_value`) and `account.py`
+(`_resolve_referenced_transactions`) wrote to `stdout`. This could
+interfere with callers that use stdout for structured output, especially
+when a security has no price history or a reference lookup fails.
+
+**Fix** (`security.py`, `account.py`): pass `file=sys.stderr` to the
+library diagnostic `print()` calls.
+
+### R4.2 — `Portfolio.get_investment_into()` broken `Filters.fDate` call
+
+During the earlier `snake_case` migration, `Filters.fDate` was replaced
+by `Filters.f_before`, but `Portfolio.get_investment_into()` still called
+`Filters.fDate(before, None)` (masked by `# type: ignore[attr-defined]`),
+raising an `AttributeError` whenever `before` was passed.
+
+**Fix** (`portfolio.py`): convert string dates to `DateObject` and call
+`Filters.f_before(before_date)`.
+
+### R4.3 — Explicit UTF-8 encoding when opening XML exports
+
+`Portfolio.__init__` opened XML files with `open(filename)` without an
+explicit `encoding`, relying on the platform locale default.
+
+**Fix** (`portfolio.py`): use `open(filename, encoding="utf-8")`.
+
+---
+
 ## Round 3 — Hardening of existing fixes (May 2026)
 
 Code review pass on the Round 1 fixes — corrected a few edge cases the
