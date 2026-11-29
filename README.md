@@ -1,6 +1,12 @@
 # pyfolio-performance
 
-A python library to read Portfolio Performance XML files.
+Python library to read Portfolio Performance XML files.
+
+## Features
+
+- Parse Portfolio Performance XML export files
+- Access accounts, depots, securities, transactions
+- Price history tracking
 
 ## Installation
 
