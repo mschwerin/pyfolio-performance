@@ -1,5 +1,6 @@
 from typing import Any
 
+from .helpers import combine_paths
 from .portfolio_performance_object import PortfolioPerformanceObject
 
 
@@ -147,17 +148,10 @@ class Account(PortfolioPerformanceObject):
             if not ref_path or not ref_path.startswith("../"):
                 continue
 
-            # Translate the relative reference into an absolute path
-            # rooted at the canonical account-transaction location.
-            parts = ref_path.split("/")
-            abs_parts = ["client", "accounts", "account", "transactions", "account-transaction"]
-            for part in parts:
-                if part == "..":
-                    if len(abs_parts) > 1:
-                        abs_parts.pop()
-                else:
-                    abs_parts.append(part)
-            abs_path = "/".join(abs_parts)
+            # Resolve relative references from the current account's path so
+            # nested accounts inside cross entries work correctly.
+            account_tx_base = self.content["referencePath"] + "/transactions/account-transaction"
+            abs_path = combine_paths(account_tx_base, ref_path)
 
             try:
                 resolved = Portfolio.currentPortfolio.get_object_by_path(  # type: ignore[attr-defined]
