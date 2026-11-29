@@ -30,3 +30,25 @@ class TestIssueUmarshallingArraysArrayListTest:
         } == {"sadf": {}}
         assert portfolio.get_total_transactions(Portfolio.TRANSACTION_ALL) == []
         assert Security.get_security_by_name("missing") is None
+
+    def test_loading_second_portfolio_resets_global_security_maps(self) -> None:
+        """
+        Python-specific regression using this JUnit class's fixture.
+
+        Origin JUnit: name.abuchen.portfolio.tests/src/issues/IssueUmarshallingArraysArrayListTest.java
+        Origin XML: name.abuchen.portfolio.tests/src/scenarios/security_performance_tax_refund.xml
+        Origin XML: name.abuchen.portfolio.tests/src/issues/IssueUmarshallingArraysArrayList.xml
+        """
+        first_fixture = (
+            Path(__file__).parent
+            / "fixtures"
+            / "original_project"
+            / "security_performance_tax_refund.xml"
+        )
+        first = Portfolio(str(first_fixture))
+        assert [security.get_name() for security in first.get_securities()] == ["Basf SE"]
+        assert Security.get_security_by_name("Basf SE") is not None
+
+        second = Portfolio(str(FIXTURE))
+        assert second.get_securities() == []
+        assert Security.get_security_by_name("Basf SE") is None

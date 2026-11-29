@@ -199,16 +199,6 @@ def test_empty_account_and_depot_nodes_are_valid() -> None:
     assert portfolio.get_total_transactions(Portfolio.TRANSACTION_ALL) == []
 
 
-def test_loading_second_portfolio_resets_global_security_maps() -> None:
-    first = load_fixture(FIXTURES / "security_performance_tax_refund.xml")
-    assert [security.get_name() for security in first.get_securities()] == ["Basf SE"]
-    assert Security.get_security_by_name("Basf SE") is not None
-
-    second = load_fixture(FIXTURES / "IssueUmarshallingArraysArrayList.xml")
-    assert second.get_securities() == []
-    assert Security.get_security_by_name("Basf SE") is None
-
-
 def test_security_lookup_and_price_scale_from_original_fixture() -> None:
     portfolio = load_fixture(FIXTURES / "security_tax_and_fee_account_transactions.xml")
     securities: dict[str, Any] = {
